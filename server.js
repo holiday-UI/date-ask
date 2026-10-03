@@ -65,8 +65,8 @@ wss.on('connection', (ws) => {
         davidSockets.add(ws);
         ws.send(JSON.stringify({ type: 'auth', ok: true }));
         ws.send(JSON.stringify({ type: 'state', state }));
-      } else if (msg.role === 'marylyne') {
-        ws.role = 'marylyne';
+      } else if (msg.role === 'jackieee') {
+        ws.role = 'jackieee';
       }
       return;
     }
@@ -79,15 +79,15 @@ wss.on('connection', (ws) => {
       return;
     }
 
-    // Only Marylyne's client drives the rest of the state.
-    if (ws.role !== 'marylyne') return;
+    // Only Jackieee's client drives the rest of the state.
+    if (ws.role !== 'jackieee') return;
 
     switch (msg.type) {
       case 'entered':
         if (!state.entered) {
           state.entered = true;
           state.enteredAt = Date.now();
-          addLog('💖 Marylyne entered');
+          addLog('💖 Jackieee entered');
         }
         break;
       case 'viewing':

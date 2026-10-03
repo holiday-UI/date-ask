@@ -1,6 +1,6 @@
 # willyou — Project Info & Operations Guide
 
-A real-time "will you go on a date with me?" web app, built for **David** to ask out **Marylyne**.
+A real-time "will you go on a date with me?" web app, built for **David** to ask out **Jackieee**.
 Personalized login, an uncatchable "No" button, and a live dashboard so David sees her every move in real time.
 
 Last updated: 2026-06-04
@@ -11,7 +11,7 @@ Last updated: 2026-06-04
 
 | What | URL |
 |------|-----|
-| **Send this to Marylyne** | https://willyou-b0if.onrender.com/ |
+| **Send this to Jackieee** | https://willyou-b0if.onrender.com/ |
 | **David's live dashboard** | https://willyou-b0if.onrender.com/david.html |
 | Health check (used by pingers) | https://willyou-b0if.onrender.com/healthz |
 | GitHub repo | https://github.com/holiday-UI/willyou |
@@ -22,13 +22,13 @@ Last updated: 2026-06-04
 
 ## 2. What it does (the experience)
 
-**Marylyne's side** (`/`):
-1. **Screen 1 — Login greeting:** "Hi Marylyne 💕" with an **Enter** button.
-2. **Screen 2 — The question:** "Marylyne, would you go on a date with me? — David", with **Yes** and **No** buttons.
+**Jackieee's side** (`/`):
+1. **Screen 1 — Login greeting:** "Hi Jackieee 💕" with an **Enter** button.
+2. **Screen 2 — The question:** "Jackieee, would you go on a date with me? — David", with **Yes** and **No** buttons.
    - The **No button can't be clicked.** Every attempt makes it: jump to a random spot, **shrink**, grow the **Yes** button bigger, and change its text through an escalating sequence:
      `No → No? → Are you sure? → Really sure? → Think again 🤔 → Pleeease 🥺 → Don't do this 😭 → You can't catch me 😜 → Just say yes 💘 → I'll cry 😢 → 💔`
    - Works on **desktop** (dodges on hover) and **mobile** (dodges on tap — handled separately because phones have no hover).
-3. **Screen 3 — Yes!:** "Yay! You just made my day, Marylyne! 💕 — David"
+3. **Screen 3 — Yes!:** "Yay! You just made my day, Jackieee! 💕 — David"
 
 **David's side** (`/david.html`):
 - Passcode gate → live dashboard that updates in real time as she acts:
@@ -46,10 +46,10 @@ Last updated: 2026-06-04
 **Before sending her the link:**
 1. Open the dashboard, enter your passcode.
 2. Click **🔄 Reset session** to clear any test/leftover data so she starts on a clean slate.
-3. (Optional but nice) Open the Marylyne link yourself ~1 minute beforehand to make sure the server is awake (see cold-start note below).
+3. (Optional but nice) Open the Jackieee link yourself ~1 minute beforehand to make sure the server is awake (see cold-start note below).
 
 **Then:**
-- Send Marylyne: `https://willyou-b0if.onrender.com/`
+- Send Jackieee: `https://willyou-b0if.onrender.com/`
 - Keep your dashboard open: `https://willyou-b0if.onrender.com/david.html`
 - Watch it light up. 💘
 
@@ -59,7 +59,7 @@ Last updated: 2026-06-04
 
 - **Stack:** Node.js + Express (static hosting + `/healthz`) + `ws` (WebSocket server for real-time).
 - **State:** a single in-memory session (it's one couple) — resets if the server restarts.
-- **Real-time events** (Marylyne's client → server → David's dashboard): `entered`, `viewing`, `dodge` (with count), `yes`. David can send `reset`.
+- **Real-time events** (Jackieee's client → server → David's dashboard): `entered`, `viewing`, `dodge` (with count), `yes`. David can send `reset`.
 - **Auth:** David's dashboard sends the passcode in its WebSocket handshake; the server rejects any client whose code ≠ `DAVID_CODE`, so strangers can't watch.
 
 **Files:**
@@ -67,7 +67,7 @@ Last updated: 2026-06-04
 server.js                       # Express + WebSocket server, state, /healthz, self-ping
 package.json                    # deps: express, ws
 render.yaml                     # Render blueprint (free web service)
-public/index.html               # Marylyne: login → question (dodging No) → Yes
+public/index.html               # Jackieee: login → question (dodging No) → Yes
 public/david.html               # David: passcode gate → live dashboard
 .github/workflows/keepalive.yml # external keep-alive pinger (see status below)
 docs/PROJECT-INFO.md            # this file
