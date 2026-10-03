@@ -608,6 +608,30 @@
     noBtn.addEventListener('touchstart', function (e) { e.preventDefault(); moveNoButton(); }, { passive: false });
     noBtn.addEventListener('click', function (e) { e.preventDefault(); moveNoButton(); });
 
+    // Flee as soon as the cursor/finger gets close, so it keeps jumping
+    // away mid-chase instead of waiting for direct contact.
+    let lastProximityDodge = 0;
+    const PROXIMITY_COOLDOWN = 160;
+    function maybeDodge(x, y) {
+      if (!noBtn.offsetParent) return;
+      const rect = noBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(x - cx, y - cy);
+      const threshold = Math.max(rect.width, rect.height) * 1.5 + 50;
+      if (dist < threshold) {
+        const now = Date.now();
+        if (now - lastProximityDodge > PROXIMITY_COOLDOWN) {
+          lastProximityDodge = now;
+          moveNoButton();
+        }
+      }
+    }
+    document.addEventListener('mousemove', function (e) { maybeDodge(e.clientX, e.clientY); });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) maybeDodge(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
     // ---- Yes! ----
     const sweetLines = [
       'I can’t wait to make you smile in person. 💌 — David',
